@@ -6,15 +6,20 @@ from decimal import Decimal
 
 from django import forms
 from django.core.exceptions import ObjectDoesNotExist, ValidationError
+from django.utils import timezone
 from .models import Product
 from .sizes import known_size
+
+
+def stock_year_choices():
+    year = timezone.localdate().year
+    return [("", "Unknown year")] + [(str(y), str(y)) for y in range(year - 10, year + 31)]
 
 
 class StockDateWidget(forms.MultiWidget):
     template_name = "widgets/stock_date.html"
 
     def __init__(self, attrs=None):
-        year = datetime.date.today().year
         super().__init__(
             [
                 forms.Select(
@@ -29,8 +34,7 @@ class StockDateWidget(forms.MultiWidget):
                 ),
                 forms.Select(
                     attrs={"aria-label": "Year"},
-                    choices=[("", "Unknown year")]
-                    + [(str(y), str(y)) for y in range(year - 10, year + 31)],
+                    choices=stock_year_choices,
                 ),
             ],
             attrs,

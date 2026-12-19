@@ -1,4 +1,6 @@
+from datetime import date
 from io import BytesIO
+from unittest.mock import patch
 import uuid
 
 from django.core.exceptions import ValidationError
@@ -18,6 +20,17 @@ class EntryCorrectionsTests(TestCase):
 
     def setUp(self):
         self.client.force_login(self.user)
+
+    def test_date_choices_roll_over_without_restarting(self):
+        with patch("django.utils.timezone.localdate", return_value=date(2030, 12, 31)):
+            before = str(forms.DateForm()["date"])
+        self.assertIn('value="2060"', before)
+        self.assertNotIn('value="2061"', before)
+
+        with patch("django.utils.timezone.localdate", return_value=date(2031, 1, 1)):
+            after = str(forms.DateForm(initial={"date": "02/2020"})["date"])
+        self.assertIn('value="2061"', after)
+        self.assertIn('value="2020" selected', after)
 
     def test_date_selectors_keep_month_precision_and_require_full_use_by(self):
         data = {
