@@ -26,6 +26,16 @@ class ItemViewTests(TestCase):
         result.product.refresh_from_db()
         return result
 
+    def test_catalogue_counts_each_batch_once(self):
+        product = self.add(name="Soup", quantity=3).product
+        self.add(name="Soup", quantity=3, effective_date="2030-01-01", precision="day")
+        product.barcodes.create(code="SOUP-A")
+        product.barcodes.create(code="SOUP-B")
+        for query in ("Soup", "SOUP-B"):
+            with self.subTest(query=query):
+                results = self.client.get("/catalogue/search/", {"q": query}).json()["products"]
+                self.assertEqual([(p["id"], p["quantity"]) for p in results], [(product.pk, 6)])
+
     def test_rotation_keeps_per_batch_quantities_order_precision_and_images(self):
         late = self.add(name="Shared", quantity=5, effective_date="2030-02-28", precision="month")
         early = self.add(
