@@ -4,7 +4,7 @@ All accounts use one shared household inventory. Anyone signed in can add, chang
 
 ## Add supplies
 
-Choose **Add stock**. Type a name, scan a barcode with the camera, or select a barcode image. Previously saved products are reused locally; optional Open Food Facts lookup can suggest details and photos when internet access is available. Review suggestions before saving. Unknown barcodes can be associated with a manual product. No lookup/API key is needed for manual entry.
+Choose **Add stock**. Type a name, scan a barcode with the camera, or select a barcode image. Local search shows the total across batches, even when a product has several barcodes. Previously saved products are reused locally; optional Open Food Facts lookup can suggest details and photos when internet access is available. Review suggestions before saving. Unknown barcodes can be associated with a manual product. No lookup/API key is needed for manual entry.
 
 A name and quantity are sufficient. Quantity defaults to one. For multipacks, specify the number of packs and items per pack: two six-packs add twelve individual items. Use the size of one item, rather than the combined pack weight. Missing details are highlighted in Needs attention and can be corrected later.
 

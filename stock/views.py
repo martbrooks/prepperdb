@@ -22,7 +22,7 @@ from django.views.decorators.http import require_POST, require_http_methods
 
 from . import forms, services, images
 from . import lookup as provider
-from .models import Batch, LoginAttempt, LookupResult, Product, ProductImage, StockChange
+from .models import Barcode, Batch, LoginAttempt, LookupResult, Product, ProductImage, StockChange
 
 
 def reserve_login(request, username):
@@ -198,9 +198,9 @@ def search(request):
         return JsonResponse({"products": []})
     from django.db.models import Q
 
-    products = (
-        catalogue().filter(Q(name__icontains=query) | Q(barcodes__code=query)).distinct()[:12]
-    )
+    # Joining barcodes to batches would repeat each quantity for every matching product code.
+    by_code = Barcode.objects.filter(code=query).values("product_id")
+    products = catalogue().filter(Q(name__icontains=query) | Q(pk__in=by_code))[:12]
     return JsonResponse(
         {
             "products": [
