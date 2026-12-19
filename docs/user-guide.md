@@ -10,7 +10,7 @@ A name and quantity are sufficient. Quantity defaults to one. For multipacks, sp
 
 ## Dates and rotation
 
-Best-before dates may use month/year; the app sorts these at the end of that month without pretending a day was printed. Use-by dates require a full date when supplied. Leave an unknown date blank rather than guessing.
+Best-before dates may use month/year; the app sorts these at the end of that month without pretending a day was printed. Use-by dates require a full date when supplied. Leave an unknown date blank rather than guessing. The year selector runs from 10 years before the current year to 30 years ahead. When editing an older entry, its saved year remains available outside that range.
 
 Endangered stock lists dated batches in date order, including past dates, and shows undated stock separately. A past best-before date does not automatically mean food is unsafe. Use-by dates remain distinct. PrepperDB does not make food-safety decisions or remove dated stock automatically.
 
