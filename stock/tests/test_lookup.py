@@ -177,6 +177,14 @@ class LookupTests(TestCase):
             self.assertEqual(fetch.call_count, 1)
             self.assertIn("page_size=6", fetch.call_args.args[0])
 
+    def test_multipack_separators_preserve_count_and_individual_size(self):
+        for separator in ("x", "X", "×"):
+            with self.subTest(separator=separator):
+                value = lookup.details({**PRODUCT, "quantity": f"6 {separator} 330 ml"})
+                self.assertEqual(value["items_per_pack"], 6)
+                self.assertEqual(value["size_value"], "330")
+                self.assertEqual(value["size_unit"], "ml")
+
     def test_provider_fields_and_ambiguous_size_are_not_blindly_used(self):
         value = lookup.details({**PRODUCT, "quantity": "4 pack of tins"})
         self.assertIsNone(value["size_value"])

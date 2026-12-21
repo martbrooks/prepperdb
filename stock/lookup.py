@@ -96,7 +96,7 @@ def details(product):
     value = None
     unit = ""
     pack = 1
-    pack_prefix = re.match(r"^(\d{1,4})\s*[x×]", quantity)
+    pack_prefix = re.match(r"^(\d{1,4})\s*[x×]", quantity, re.I)
     if pack_prefix and int(pack_prefix[1]) > 0:
         pack = int(pack_prefix[1])
     if match:
