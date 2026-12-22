@@ -18,7 +18,7 @@ Endangered stock lists dated batches in date order, including past dates, and sh
 
 Use **+**, **Use one** or other quantity controls for quick changes. Consuming the final item asks for confirmation. Use several and Discard cannot remove more than the available batch count; Set quantity supports upward stocktake corrections. Discard is distinct from consumption. Matching additions join an existing batch; different dates/properties keep separate batches.
 
-**History** retains the last 32 days of quantity changes. Use Undo when offered; stale/conflicting changes may prevent undoing an older operation. History is not a backup. Changes older than 32 days are pruned. Out-of-stock products remain in the catalogue for replenishment. Delete item permanently removes a product and its batches after confirmation; it is not a quantity adjustment.
+**History** retains the last 32 days of quantity changes. Although everyone shares the inventory, **Undo this change** is available only for your own changes. If anyone has since changed the same batch, you can no longer undo that entry. Deletions and reversals cannot be undone. History is not a backup. Changes older than 32 days are pruned. Out-of-stock products remain in the catalogue for replenishment. Delete item permanently removes a product and its batches after confirmation; it is not a quantity adjustment.
 
 ## Categories, photos and appearance
 
